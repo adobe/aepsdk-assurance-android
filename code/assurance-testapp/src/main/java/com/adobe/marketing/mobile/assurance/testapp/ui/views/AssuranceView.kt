@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -32,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -39,10 +41,13 @@ import androidx.compose.ui.unit.sp
 import com.adobe.marketing.mobile.Assurance
 import com.adobe.marketing.mobile.MobileCore
 import com.adobe.marketing.mobile.assurance.testapp.AssuranceTestAppConstants
+import com.adobe.marketing.mobile.assurance.internal.SdkStateSnapshotBridge
 import com.adobe.marketing.mobile.assurance.testapp.R
 import com.adobe.marketing.mobile.assurance.testapp.ui.viewmodel.AssuranceTestAppViewModel
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 internal fun AssuranceScreen(
@@ -94,6 +99,56 @@ internal fun AssuranceScreen(
                     .padding(vertical = 16.dp)
                     .align(Alignment.CenterHorizontally)
             ) {
+                SdkStateSection(scope)
+            }
+
+            Row(
+                modifier = Modifier
+                    .padding(vertical = 16.dp)
+                    .align(Alignment.CenterHorizontally)
+            ) {
+            }
+        }
+    }
+}
+
+@Composable
+private fun SdkStateSection(scope: CoroutineScope) {
+    var snapshot by remember { mutableStateOf("") }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = "SDK State",
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
+
+        Button(
+            onClick = {
+                scope.launch {
+                    snapshot = withContext(Dispatchers.IO) { SdkStateSnapshotBridge.snapshotJson() }
+                }
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag(AssuranceTestAppConstants.TEST_TAG_FETCH_SDK_STATE_BUTTON)
+        ) {
+            Text(text = "Fetch SDK State")
+        }
+
+        if (snapshot.isNotEmpty()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(360.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Text(
+                    text = snapshot,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 11.sp,
+                    modifier = Modifier.testTag(AssuranceTestAppConstants.TEST_TAG_SDK_STATE_OUTPUT)
+                )
             }
         }
     }
