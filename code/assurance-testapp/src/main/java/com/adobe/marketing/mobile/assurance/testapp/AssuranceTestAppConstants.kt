@@ -34,6 +34,8 @@ object AssuranceTestAppConstants {
     const val TEST_TAG_SESSION_URL_INPUT = "sessionUrlInput"
     const val TEST_TAG_START_SESSION_BUTTON = "startSessionButton"
     const val TEST_TAG_QUICK_CONNECT_BUTTON = "quickConnectButton"
+    const val TEST_TAG_FETCH_SDK_STATE_BUTTON = "fetchSdkStateButton"
+    const val TEST_TAG_SDK_STATE_OUTPUT = "sdkStateOutput"
     const val TEST_TAG_CORE_SCREEN = "coreScreen"
     const val TEST_TAG_EVENTS_SECTION = "eventSection"
     const val TEST_TAG_TRACK_ACTION_BUTTON = "trackActionButton"

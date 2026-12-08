@@ -81,7 +81,8 @@ public final class AssuranceExtension extends Extension {
                                 new AssurancePluginLogForwarder(),
                                 new AssurancePluginScreenshot(),
                                 new AssurancePluginConfigSwitcher(),
-                                new AssurancePluginFakeEventGenerator())));
+                                new AssurancePluginFakeEventGenerator(),
+                                new AssurancePluginSdkState())));
     }
 
     /**

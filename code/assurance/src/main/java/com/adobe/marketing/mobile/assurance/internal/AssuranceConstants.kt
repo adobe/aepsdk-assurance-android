@@ -68,6 +68,7 @@ internal object AssuranceConstants {
         const val LOG_FORWARDING = "logForwarding"
         const val FAKE_EVENT = "fakeEvent"
         const val CONFIG_UPDATE = "configUpdate"
+        const val SDK_STATE = "sdkStateSnapshot"
         const val NONE = "none"
         const val WILDCARD = "wildcard"
     }
